@@ -1,0 +1,32 @@
+PS <dataset_root>> & "E:\Programming\.conda\envs\itcebn-crater\Scripts\yolo.exe" detect train model=.\yolov8n.pt data=.\data.yaml epochs=100 imgsz=640 batch=8 device=0 workers=4 seed=42 project=<training_output>\runs name=yolov8n_ours
+
+Ultralytics 8.4.216  Python-3.11.18 torch-2.14.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Overriding model.yaml nc=80 with nc=6
+Model summary: 129 layers, 3,012,018 parameters, 3,012,002 gradients, 8.2 GFLOPs
+Transferred 349/355 items from pretrained weights
+AMP: checks passed
+train: Scanning ...labels\train... 90/90    val: Scanning ...labels\val... 23/23
+optimizer: AdamW(lr=0.001, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Using 90 train, 23 val images for fraction=1.0 at imgsz=640
+Starting training for 100 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss       Size    Box(P)    Recall    mAP50   mAP50-95
+        1/100       1.13G        1.264        6.982        1.173       640       0.076      0.481      0.070       0.044
+      ...
+       10/100       1.18G        0.990        1.157        1.024       640       0.798      0.917      0.933       0.720
+      ...
+       50/100       1.18G        0.803        0.601        0.940       640       0.785      0.993      0.874       0.709
+      ...
+      100/100       1.18G        0.616        0.397        0.921       640       0.953      0.868      0.914       0.770
+
+100 epochs completed in 0.032 hours.
+
+Validating <dataset_root>\runs\yolov8n_ours\weights\best.pt...
+                 Class     Images  Instances      Box(P)       Recall       mAP50   mAP50-95
+                   all         23         26      0.961        0.981       0.991      0.848
+                  lays          8          8      0.989        1.000       0.995      0.850
+                 water          3          3      0.962        1.000       0.995      0.863
+          orange juice         15         15      0.934        0.942       0.982      0.831
+
+Results saved to <dataset_root>\runs\yolov8n_ours
+PS <dataset_root>>

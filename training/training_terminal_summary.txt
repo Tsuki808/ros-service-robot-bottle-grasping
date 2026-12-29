@@ -1,0 +1,57 @@
+PS <dataset_root>> & "E:\Programming\.conda\envs\itcebn-crater\Scripts\yolo.exe" detect train model=.\yolov8n.pt data=.\data.yaml epochs=100 imgsz=640 batch=8 device=0 workers=4 seed=42 project=<training_output>\runs name=yolov8n_ours
+
+Ultralytics 8.4.216  Python-3.11.18 torch-2.14.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Overriding model.yaml nc=80 with nc=6
+Model summary: 129 layers, 3,012,018 parameters, 3,012,002 gradients, 8.2 GFLOPs
+Transferred 349/355 items from pretrained weights
+AMP: checks passed
+train: Scanning <dataset_root>\labels\train... 90/90
+val: Scanning <dataset_root>\labels\val... 23/23
+optimizer: AdamW(lr=0.001, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Using 90 train, 23 val images for fraction=1.0 at imgsz=640
+Logging results to <dataset_root>\runs\yolov8n_ours
+Starting training for 100 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss       Size    Box(P)    Recall    mAP50   mAP50-95
+        1/100       1.13G        1.264        6.982        1.173       640       0.076      0.481      0.070       0.044
+        2/100       1.18G        1.375        6.566        1.229       640       0.512      0.558      0.228       0.137
+        3/100       1.18G        1.290        5.284        1.174       640       0.208      0.589      0.431       0.231
+        4/100       1.18G        1.461        3.613        1.345       640       0.535      0.622      0.633       0.374
+        5/100       1.18G        1.343        2.872        1.154       640       0.530      0.769      0.613       0.433
+      ...
+       10/100       1.18G        0.990        1.157        1.024       640       0.798      0.917      0.933       0.720
+      ...
+       20/100       1.18G        0.856        0.755        0.970       640       0.942      0.978      0.987       0.821
+      ...
+       30/100       1.18G        0.836        0.639        0.979       640       0.797      0.990      0.811       0.652
+      ...
+       40/100       1.18G        0.825        0.657        0.972       640       0.877      0.992      0.966       0.811
+      ...
+       50/100       1.18G        0.803        0.601        0.940       640       0.785      0.993      0.874       0.709
+      ...
+       60/100       1.18G        0.693        0.510        0.949       640       0.962      0.866      0.933       0.789
+      ...
+       70/100       1.18G        0.737        0.465        0.934       640       0.976      0.853      0.927       0.791
+      ...
+       80/100       1.18G        0.681        0.452        0.925       640       0.964      0.980      0.976       0.822
+      ...
+       90/100       1.18G        0.628        0.413        0.930       640       0.941      0.869      0.933       0.777
+      ...
+      100/100       1.18G        0.616        0.397        0.921       640       0.953      0.868      0.914       0.770
+
+100 epochs completed in 0.032 hours.
+Optimizer stripped from <dataset_root>\runs\yolov8n_ours\weights\last.pt, 6.5MB
+Optimizer stripped from <dataset_root>\runs\yolov8n_ours\weights\best.pt, 6.5MB
+
+Validating <dataset_root>\runs\yolov8n_ours\weights\best.pt...
+Ultralytics 8.4.216  Python-3.11.18 torch-2.14.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Model summary (fused): 73 layers, 3,133,922 parameters, 0 gradients, 8.6 GFLOPs
+                 Class     Images  Instances      Box(P)       Recall       mAP50   mAP50-95
+                   all         23         26      0.961        0.981       0.991      0.848
+                  lays          8          8      0.989        1.000       0.995      0.850
+                 water          3          3      0.962        1.000       0.995      0.863
+          orange juice         15         15      0.934        0.942       0.982      0.831
+Speed: 0.1ms preprocess, 1.4ms inference, 0.0ms loss, 1.6ms postprocess per image
+Results saved to <dataset_root>\runs\yolov8n_ours
+ Learn more at https://docs.ultralytics.com/modes/train
+PS <dataset_root>>

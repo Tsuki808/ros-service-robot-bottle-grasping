@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ROS build artifacts
+build/
+devel/
+install/
+logs/
+.bag
+*.bag
+
+# Model weights and checkpoints are intentionally not versioned
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.h5
+*.pb
+
+# Local secrets
+.env
+.env.*
+*.secret
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.orig
+~$*

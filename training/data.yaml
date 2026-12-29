@@ -1,0 +1,10 @@
+path: .
+train: images/train
+val: images/val
+names:
+  0: lays
+  1: water
+  2: cola
+  3: cookie
+  4: orange juice
+  5: sprite
